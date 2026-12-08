@@ -84,6 +84,15 @@ jobs:
             --exclude 'caict.ac.cn'
             --exclude 'lawgeex.com'
             --exclude 'globallegalhackathon.com'
+            --exclude 'hklii.org'
+            --exclude 'euaird.vercel.app'
+            --exclude 'github.com/willchen96/mike'
+            --exclude 'lawtech.uk'
+            --exclude 'robinai.com'
+            --exclude 'getcerta.com'
+            --exclude 'nextlawventures.vc'
+            --exclude 'pravo.gov.ru'
+            --exclude 'manshurat.org'
             --timeout 30
             --max-retries 3
             README.md
