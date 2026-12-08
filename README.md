@@ -1,19 +1,21 @@
 # Awesome Legaltech (Chinese & Global Edition) [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-> 面向中国法与全球法律科技生态的精选开源导航：涵盖中国法开源工具链、中文法律大模型与评测基准、全球法律开放数据 API、MCP Servers 与文档自动化工具。
+> 面向中国法与全球法律科技生态的精选开源导航：涵盖中国法开源工具链、原生 Legal MCP Servers、中文法律大模型与评测基准、全球法律开放数据 API 与文档自动化工具。
 
-本仓库在原全球 LegalTech 清单基础上重构维护，重点补齐**中国法与中文 LegalTech 生态**板块，并保持原有的自动化链接巡检与时效性审计机制。
+本仓库由 [刘俊超 (liujunchao-nju)](https://github.com/liujunchao-nju) 在上游全球 LegalTech 清单基础上分叉重构并持续维护，重点深耕**中国法与中文 LegalTech 开源生态**（涵盖确定性规则引擎、Word 原生文档自动化、MCP 协议工具链与官方免费公开检索源），同时保留上游自动化死链巡检与时效性审计机制，并新增本地索引结构与去重审计脚本 `tools/audit_index.py`。
 
 ---
 
 ## Contents
 
 - [Chinese LegalTech Ecosystem (中文法律科技生态)](#chinese-legaltech-ecosystem-中文法律科技生态)
+  - [Quick Comparison Matrix (开源工具能力矩阵)](#quick-comparison-matrix-开源工具能力矩阵)
   - [Chinese Legal Engineering & Tooling (法学方法论与实务工具)](#chinese-legal-engineering--tooling-法学方法论与实务工具)
+  - [Chinese Legal MCP Servers & Agent Skills (中文法律 MCP 与智能体技能)](#chinese-legal-mcp-servers--agent-skills-中文法律-mcp-与智能体技能)
   - [Chinese Legal Datasets & Benchmarks (中文法律数据集与评测)](#chinese-legal-datasets--benchmarks-中文法律数据集与评测)
   - [Chinese Legal LLMs (中文法律大模型)](#chinese-legal-llms-中文法律大模型)
-  - [Official Chinese Legal Databases (中国法官方公开检索源)](#official-chinese-legal-databases-中国法官方公开检索源)
-- [Open Source by Vaquill](#open-source-by-vaquill)
+  - [Official Chinese Legal Databases (中国法官方免费公开检索源)](#official-chinese-legal-databases-中国法官方免费公开检索源)
+- [Upstream Featured Open Source (Vaquill)](#upstream-featured-open-source-vaquill)
 - [APIs for Legal Data](#apis-for-legal-data)
 - [Machine Learning Datasets & Corpora](#machine-learning-datasets--corpora)
   - [Pretraining Corpora & Bulk Data](#pretraining-corpora--bulk-data)
@@ -53,12 +55,33 @@
 
 ## Chinese LegalTech Ecosystem (中文法律科技生态)
 
+### Quick Comparison Matrix (开源工具能力矩阵)
+
+| 项目 | 核心赛道 | 完全离线 | Word 原生支持 | MCP Server | Agent Skill | 许可 |
+| --- | --- | :---: | :---: | :---: | :---: | --- |
+| [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) | 《法学引注手册》（第二版）引注引擎 | 是 | 页下脚注读写与斜体 | 是（7 工具） | 是 | MIT |
+| [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) | 三观四步合同审查与红线引擎 | 是 | 批注与 Track Changes 修订 | 是（6 工具） | 是 | MIT |
+| [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) | 鉴定式案例分析（20 套体系） | 是 | Heading 样式还原校验 | 是（5 工具） | 是 | MIT |
+| [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) | 法律文书装配、范文与条号校验 | 是 | A4 法院样式生成与校验 | 是（6 工具） | 是 | MIT |
+| [zotero-chinese/styles](https://github.com/zotero-chinese/styles) | Zotero 中文 CSL 样式库（含法学引注手册） | 是 | 通过 Zotero 插件 | 否 | 否 | CC-BY-SA |
+| [AI Workdeck](https://github.com/zeweihan/aiworkdeck) | 法律文档 AI 工作台（自托管） | 可配本地模型 | WPS WebOffice | 是 | 否 | AGPLv3 |
+
 ### Chinese Legal Engineering & Tooling (法学方法论与实务工具)
 
-- [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) - **[Open Source]** 🇨🇳 按《法学引注手册》（第二版）生成、核查、改写中文法学脚注的确定性规则引擎，支持 69 类文献、复合脚注、期刊方言及 Word 页下脚注批改。
-- [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) - **[Open Source]** 🇨🇳 鉴定式案例分析（Gutachten）工程化工具：覆盖刑法阶层与罪名程式、民法请求权基础、行政行为合法性审查共 17 套检视体系，支持阶层顺序与阻断校验。
-- [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) - **[Open Source]** 🇨🇳 中文合同审查清单：三观四步框架、15 类常见合同标准、市场基准区间、法条白名单与 Word 批注输出。
-- [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) - **[Open Source]** 🇨🇳 中文法律文书范文库：15 类诉讼与非诉文书要素模型、案例改写范文及「法律名称 + 条号」联合校验。
+- [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) - **[Open Source]** 按《法学引注手册》（第二版）生成、核查、改写中文法学脚注的确定性规则引擎：69 类文献、BibTeX/CSL-JSON/RIS 导入、同前注与悬空引用解析、正文法条案号扫描、复合脚注、期刊方言、Word 页下脚注斜体写回、离线 HTML 报告与零依赖 MCP Server。
+- [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) - **[Open Source]** 鉴定式案例分析（Gutachten）工程化工具：覆盖刑法阶层与 7 大罪名程式、民法请求权基础与各论、行政行为合法性审查共 20 套检视体系，支持 `.docx` 标题还原校验、阶层顺序倒置预警、递进阻断豁免、论证深度比例分析与零依赖 MCP Server。
+- [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) - **[Open Source]** 中文合同审查清单与红线引擎：三观四步框架、15 类合同自动识别与审查标准、市场基准区间、63 条现行法条白名单、Word 原生批注与 `<w:del>/<w:ins>` Track Changes 修订红线、两版合同漂移对比、谈判备忘录与零依赖 MCP Server。
+- [legal-writing-samples](https://github.com/liujunchao-nju/legal-writing-samples) - **[Open Source]** 中文法律文书范文库与装配引擎：15 类诉讼与非诉文书要素模型、结构化变量装配（支持标准 A4 法院排版 `.docx` 导出）、15 篇公开案例改写范文、「法律名称 + 条号」联合校验与零依赖 MCP Server。
+- [zotero-chinese/styles](https://github.com/zotero-chinese/styles) - **[Open Source]** Zotero 中文社区 CSL 样式仓库，收录《法学引注手册》（第一版/第二版多语言）样式，便于在 Word/WPS 中配合题录库生成脚注。
+- [AI Workdeck](https://github.com/zeweihan/aiworkdeck) - **[Open Source]** 面向法律与重文档场景的开源自托管 AI IDE 工作台，支持 MCP 编排、OCR、证据链管理与本地化部署。
+
+### Chinese Legal MCP Servers & Agent Skills (中文法律 MCP 与智能体技能)
+
+- [cn-legal-citation MCP](https://github.com/liujunchao-nju/cn-legal-citation) - 零第三方重依赖的法学引注 MCP Server（`python -m cn_legal_citation mcp`），覆盖格式化、逆向解析、复合核查、BibTeX/CSL-JSON/RIS 导入、同前注解析与正文扫描。
+- [contract-review-checklist MCP](https://github.com/liujunchao-nju/contract-review-checklist) - 零重依赖中文合同审查 MCP Server（`crc mcp`），提供合同自动分类、三观四步清单、风险信号与基准审计、版本漂移对比及白名单法条查询。
+- [gutachten-cn MCP](https://github.com/liujunchao-nju/gutachten-cn) - 零重依赖鉴定式案例分析 MCP Server（`gutachten-cn mcp`），提供 20 套检视体系查询、大纲/练习卷生成与结构/顺序/篇幅深度校验。
+- [legal-writing-samples MCP](https://github.com/liujunchao-nju/legal-writing-samples) - 零重依赖中文法律文书 MCP Server（`lws mcp`），支持 15 类文书大纲、变量模板、文书装配、范文读取与现行条号联合校验。
+- [pa1nrui1/legal-skills](https://github.com/pa1nrui1/legal-skills) - 面向中国法务与律师实务的 AI Agent 技能合集。
 
 ### Chinese Legal Datasets & Benchmarks (中文法律数据集与评测)
 
@@ -66,22 +89,31 @@
 - [LawBench](https://github.com/open-compass/LawBench) - **[Open Source]** 面向中文法律大语言模型的系统化能力评测基准，覆盖记忆、理解与推理三大维度 20 项任务。
 - [LexEval](https://github.com/CSHaitao/LexEval) - **[Open Source]** 面向中文法律场景的大模型综合评测基准，包含法律认知、伦理与实务应用评估。
 - [JEC-QA](https://github.com/thunlp/JEC-QA) - **[Open Source]** 国家统一法律职业资格考试（原司法考试）多选题与知识推理问答数据集。
+- [LeCaRD (中文类案检索数据集)](https://github.com/myx666/LeCaRD) - **[Open Source]** 清华大学开源的中国法律类案检索基准数据集与评测脚本。
+- [LegalPLMs / Lawformer](https://github.com/thunlp/LegalPLMs) - **[Open Source]** 清华大学开源的中文长文本法律预训练语言模型与评测资源。
 
 ### Chinese Legal LLMs (中文法律大模型)
 
 - [DISC-LawLLM](https://github.com/FudanDISC/DISC-LawLLM) - **[Open Source]** 复旦大学开源中文智慧司法大模型，结合法律检索增强（RAG）与司法文书生成能力。
 - [ChatLaw](https://github.com/PKU-YuanGroup/ChatLaw) - **[Open Source]** 北京大学开源中文法律大模型与多智能体法律咨询框架。
+- [InternLM-Law](https://github.com/InternLM/InternLM-Law) - **[Open Source]** 上海人工智能实验室开源中文法律大模型，在 LawBench 多项子任务上表现突出。
+- [Fuzi.Mingcha (夫子·明察)](https://github.com/irlab-sdu/fuzi.mingcha) - **[Open Source]** 山东大学与中国政法大学联合开源的司法大模型，支持法条检索、三段论推理与司法对话。
+- [Lawyer-LLaMA](https://github.com/AndrewZhe/lawyer-llama) - **[Open Source]** 北京大学开源的中文法律领域持续预训练与法考指令微调模型。
 
-### Official Chinese Legal Databases (中国法官方公开检索源)
+### Official Chinese Legal Databases (中国法官方免费公开检索源)
 
-- [国家法律法规数据库](https://flk.npc.gov.cn/) - 全国人大常委会官方主办，收录现行有效宪法、法律、行政法规、司法解释等权威规范性文本。
+- [国家法律法规数据库](https://flk.npc.gov.cn/) - 全国人大常委会官方主办，收录现行有效宪法、法律、行政法规、监察法规与司法解释等权威规范性文本。
+- [国家行政法规库](https://xzfg.moj.gov.cn/) - 司法部官方维护的现行有效行政法规权威公开查询平台。
 - [人民法院案例库](https://rmfyalk.court.gov.cn/) - 最高人民法院官方建设的权威参考案例库，供类案检索与裁判尺度参考。
+- [中国裁判文书网](https://wenshu.court.gov.cn/) - 最高人民法院主办的全国法院生效裁判文书公开查询平台。
+- [最高人民法院官网](https://www.court.gov.cn/) - 权威发布司法解释、指导性案例与最高人民法院公报。
+- [最高人民检察院官网](https://www.spp.gov.cn/) - 权威发布检察机关指导性案例、典型案例与检察司法解释。
 
 ---
 
-## Open Source by Vaquill
+## Upstream Featured Open Source (Vaquill)
 
-[Vaquill AI](https://www.vaquill.ai) sponsors and maintains this list. These are our own open-source contributions to the legal commons - open data, open benchmarks, and open tooling, all free to use and self-host. Each is also filed under its category below.
+以下条目保留自上游全球清单维护方 [Vaquill AI](https://www.vaquill.ai) 的开源生态贡献，特此致谢并注明上游归属。
 
 **Data & corpora**
 
@@ -1481,8 +1513,9 @@ Stay current with the legaltech ecosystem.
 
 ### Legal Research Databases
 
+- [National Database of Laws and Regulations (国家法律法规数据库)](https://flk.npc.gov.cn/) — Official NPC Standing Committee public database for effective Chinese statutes, administrative regulations, and judicial interpretations
+- [People's Courts Case Database (人民法院案例库)](https://rmfyalk.court.gov.cn/) — Official Supreme People's Court reference case database for judicial guidance and similar-case retrieval
 - [China Judgments Online (裁判文书网)](https://wenshu.court.gov.cn/) — Official Supreme People's Court platform for published court decisions; free public access
-- [Peking University Law Database (北大法宝)](https://www.pkulaw.com/) — Comprehensive Chinese legal database covering statutes, regulations, judicial interpretations, and cases
 
 ---
 
@@ -1503,12 +1536,16 @@ Entries that were previously listed but have since been archived, sunset, acquir
 
 Contributions are welcome! Please read the [contribution guidelines](CONTRIBUTING.md) before submitting a pull request.
 
+## Disclaimer
+
+详见根目录 [DISCLAIMER.md](DISCLAIMER.md)。本导航清单仅整理公开可访问的法律科技开源项目、学术数据集与官方免费数据库索引，不构成任何法律意见或商业产品背书。
+
 ## License
 
 [![CC0](https://mirrors.creativecommons.org/presskit/buttons/88x31/svg/cc-zero.svg)](https://creativecommons.org/publicdomain/zero/1.0/)
 
 To the extent possible under law, the contributors have waived all copyright and related or neighboring rights to this work.
 
-## Community
+## Upstream Attribution
 
-Questions, ideas, or want to contribute? Join the Vaquill community on [Discord](https://discord.gg/GQtnwxf8nQ).
+Global categories and automated link-check scaffolding are adapted from the upstream open-source `awesome-legaltech` community list; Chinese LegalTech ecosystem sections, capability matrix, and index audit scripts are maintained by [liujunchao-nju](https://github.com/liujunchao-nju).
