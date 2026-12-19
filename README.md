@@ -90,6 +90,7 @@
 - [LexEval](https://github.com/CSHaitao/LexEval) - **[Open Source]** 面向中文法律场景的大模型综合评测基准，包含法律认知、伦理与实务应用评估。
 - [JEC-QA](https://github.com/thunlp/JEC-QA) - **[Open Source]** 国家统一法律职业资格考试（原司法考试）多选题与知识推理问答数据集。
 - [LeCaRD (中文类案检索数据集)](https://github.com/myx666/LeCaRD) - **[Open Source]** 清华大学开源的中国法律类案检索基准数据集与评测脚本。
+- [similar-case-review（类案检索与逐案复核）](https://github.com/liujunchao-nju/similar-case-review)，个人项目复盘。提供 60 道口语题的匿名排名分布、等权与加权对照，以及[可交互的虚构案例](https://liujunchao-nju.github.io/similar-case-review/)。可离线复算指标，原始题目与检索库不公开。
 - [LegalPLMs / Lawformer](https://github.com/thunlp/LegalPLMs) - **[Open Source]** 清华大学开源的中文长文本法律预训练语言模型与评测资源。
 
 ### Chinese Legal LLMs (中文法律大模型)
