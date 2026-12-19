@@ -6,6 +6,8 @@
 
 ---
 
+**[打开可搜索的中英文导航](https://liujunchao-nju.github.io/awesome-legaltech/)**。按主题、中文专区、开源标记或离线能力筛选，勾选后可导出 JSON 清单。下载 docs/index.html 可断网检索，访问外部资源仍需联网。缺少许可或能力标记时请核对项目原文。
+
 ## Contents
 
 - [Chinese LegalTech Ecosystem (中文法律科技生态)](#chinese-legaltech-ecosystem-中文法律科技生态)
@@ -68,6 +70,8 @@
 
 ### Chinese Legal Engineering & Tooling (法学方法论与实务工具)
 
+- [和事佬调解参考工作台](https://github.com/liujunchao-nju/heshilao-mediation-assistant) - 调解场景补问与依据回查。在线版提供四个固定场景，未匹配时提示重新选择。
+
 - [cn-legal-citation](https://github.com/liujunchao-nju/cn-legal-citation) - **[Open Source]** 按《法学引注手册》（第二版）生成、核查、改写中文法学脚注的确定性规则引擎：69 类文献、BibTeX/CSL-JSON/RIS 导入、同前注与悬空引用解析、正文法条案号扫描、复合脚注、期刊方言、Word 页下脚注斜体写回、离线 HTML 报告与零依赖 MCP Server。
 - [gutachten-cn](https://github.com/liujunchao-nju/gutachten-cn) - **[Open Source]** 鉴定式案例分析（Gutachten）工程化工具：覆盖刑法阶层与 7 大罪名程式、民法请求权基础与各论、行政行为合法性审查共 20 套检视体系，支持 `.docx` 标题还原校验、阶层顺序倒置预警、递进阻断豁免、论证深度比例分析与零依赖 MCP Server。
 - [contract-review-checklist](https://github.com/liujunchao-nju/contract-review-checklist) - **[Open Source]** 中文合同审查清单与红线引擎：三观四步框架、15 类合同自动识别与审查标准、市场基准区间、63 条现行法条白名单、Word 原生批注与 `<w:del>/<w:ins>` Track Changes 修订红线、两版合同漂移对比、谈判备忘录与零依赖 MCP Server。
@@ -90,7 +94,7 @@
 - [LexEval](https://github.com/CSHaitao/LexEval) - **[Open Source]** 面向中文法律场景的大模型综合评测基准，包含法律认知、伦理与实务应用评估。
 - [JEC-QA](https://github.com/thunlp/JEC-QA) - **[Open Source]** 国家统一法律职业资格考试（原司法考试）多选题与知识推理问答数据集。
 - [LeCaRD (中文类案检索数据集)](https://github.com/myx666/LeCaRD) - **[Open Source]** 清华大学开源的中国法律类案检索基准数据集与评测脚本。
-- [similar-case-review（类案检索与逐案复核）](https://github.com/liujunchao-nju/similar-case-review)，个人项目复盘。提供 60 道口语题的匿名排名分布、等权与加权对照，以及[可交互的虚构案例](https://liujunchao-nju.github.io/similar-case-review/)。可离线复算指标，原始题目与检索库不公开。
+- [similar-case-review（类案检索与逐案复核）](https://github.com/liujunchao-nju/similar-case-review)，个人项目复盘。提供 60 道口语题的匿名排名分布、等权与加权对照，以及[可交互的虚构案例](https://liujunchao-nju.github.io/similar-case-review/)。可导出虚构题排名，复算查准率和召回率。原始题目与检索库不公开。
 - [LegalPLMs / Lawformer](https://github.com/thunlp/LegalPLMs) - **[Open Source]** 清华大学开源的中文长文本法律预训练语言模型与评测资源。
 
 ### Chinese Legal LLMs (中文法律大模型)
@@ -402,7 +406,7 @@ Browser-based platforms and search engines for case law, statutes, and dockets.
 - [High Court of Botswana](http://www.saflii.org/bw/cases/BWHC/)
 
 **Burkina Faso**
-- [Conseil Constitutionnel](https://www.conseil-constitutionnel.gov.bf/)
+- Conseil Constitutionnel du Burkina Faso (www.conseil-constitutionnel.gov.bf). Link suspended after certificate expiry. Check the certificate before restoring.
 
 **Cape Verde**
 - [Global Legal Information Network (Cape Verde)](http://www.worldlii.org/int/other/GLIN/cv/)
@@ -1000,7 +1004,7 @@ Direct links to canonical government legal-data sources for jurisdictions where 
 #### Germany
 - [OpenJur](https://openjur.de) - Open-source database of German court decisions. Community-maintained.
 - [OpenLegalData](https://openlegaldata.io) - German court decisions and legislation. REST API available.
-- [Gesetze im Internet](https://www.gesetze-im-internet.de) - Official German federal law portal (all statutes). Free.
+- [Gesetze im Internet](https://www.gesetze-im-internet.de) - Official portal for German federal legislation. Free access.
 
 #### France
 - [Legifrance](https://www.legifrance.gouv.fr) - Official French legal portal. All statutes, regulations, and major court decisions.
@@ -1165,7 +1169,7 @@ Software for running a law practice and legal department operations - case manag
 - [Legalyze.ai](https://legalyze.ai) - **[AI-Native]** Litigation support specializing in AI extraction and chronology.
 
 - [ClinicCases](https://github.com/judsonmitchell/ClinicCases) - **[Open Source]** Case management for law school clinics.
-- [ArkCase](https://www.arkcase.com) - **[Open Source]** Adaptive case management for legal and government.
+- [ArkCase](https://github.com/ArkCase/ArkCase) - **[Open Source]** Adaptive case management for legal and government.
 - [J-Lawyer](https://www.j-lawyer.org) - **[Open Source]** German law practice management.
 - [Elint AI / Justice Accelerator](https://elint.in) - **[Open Source]** Blockchain case management infrastructure for courts and ADR (India/UAE).
 - [Theo AI](https://theoai.ai/) - **[AI-Native]** Predictive AI for litigation defense and settlement outcome forecasting for enterprise legal departments.
@@ -1251,7 +1255,7 @@ Organizations and software actively using technology to advance access to justic
 
 - [Free Law Project](https://free.law) - **[Nonprofit]** Maintains CourtListener, RECAP, and Eyecite.
 - [Harvard Law School - CAP](https://case.law) - **[Academic]** Open case law project containing 6.9M digitized US cases.
-- [Suffolk LIT Lab](https://suffolklitlab.org) - **[Academic]** R&D center maintaining the Document Assembly Line.
+- [Suffolk LIT Lab](https://github.com/SuffolkLITLab) - **[Academic]** R&D center maintaining the Document Assembly Line.
 - [A2J Author / CALI](https://www.a2jauthor.org) - **[Nonprofit]** Guided interview software protecting self-represented litigants.
 - [Legal Services Corporation (LSC)](https://lsc.gov) - **[Government]** Federal funder of civil legal aid via Technology Initiative Grants.
 - [ProBono.net](https://probono.net) - **[Nonprofit]** Online legal library providing pro bono resources for attorneys.
@@ -1442,7 +1446,7 @@ Stay current with the legaltech ecosystem.
 - [LawTech.UK](https://lawtech.uk) - UK-focused legal innovation community.
 - [HFforLegal (Hugging Face)](https://huggingface.co/HFforLegal) - Community for legal AI practitioners on Hugging Face.
 - [CLOC (Corporate Legal Operations Consortium)](https://cloc.org) - 3,000+ member community for in-house legal operations professionals.
-- [Suffolk LIT Lab Slack](https://suffolklitlab.org/howto/) - Public Slack channels from the nation's top-ranked legal-tech program; access-to-justice and document-automation focus.
+- [Suffolk LIT Lab Slack](https://projects.suffolklitlab.org/howto/) - Public Slack channels from the nation's top-ranked legal-tech program; access-to-justice and document-automation focus.
 - [Legal.io HQ](https://www.legal.io/) - Community of 4,000+ attorneys and legal-ops professionals (Slack + jobs board).
 
 ### Reddit Communities
@@ -1534,6 +1538,16 @@ Entries that were previously listed but have since been archived, sunset, acquir
 ---
 
 ## Contributing
+
+### Rebuild the searchable edition
+
+Run the following from the project root using Python 3.10 or newer. The catalogue reads the first link of each resource bullet and merges duplicate URLs. Archived entries and prose are omitted. Only explicit labels and the comparison matrix populate capability filters.
+
+    python tools/build_index.py --write
+    python tools/build_index.py
+    python -m unittest discover -s tests
+    python tools/audit_index.py
+
 
 Contributions are welcome! Please read the [contribution guidelines](CONTRIBUTING.md) before submitting a pull request.
 

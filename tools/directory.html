@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>法律科技导航 · Awesome Legaltech</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#172e30;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main,nav{width:min(1110px,91vw);margin:auto}header{background:#123c3b;color:#fff}nav,.line,.tools,.filters,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+nav{min-height:66px}nav b{letter-spacing:.09em;font:600 15px Georgia,serif;margin-right:auto}
+a{color:#115957;text-underline-offset:.2em}nav a{font-size:14px;color:#d9efdf}
+.hero{padding:34px 0 20px;border-bottom:1px solid #a9b8ad;margin-bottom:22px}
+h1{font:700 clamp(30px,5vw,52px)/1.25 SimSun,serif;margin:0}h1 small{font:500 14px/1.7 system-ui;display:block;letter-spacing:.18em;color:#86501b;margin-bottom:9px}
+.hero p{max-width:780px;margin:12px 0;color:#425e5d}
+input,select,button{font:inherit}input[type=search],select,button{padding:10px 14px;border:1px solid #879f96;background:#fff;color:inherit;border-radius:5px;min-height:46px;max-width:100%}
+button,label,input[type=checkbox]{cursor:pointer}button:hover,a:hover{text-decoration:underline}button:disabled{cursor:default;opacity:.55;text-decoration:none}
+:focus-visible{outline:3px solid #c26a27;outline-offset:3px}
+#q{flex:2 1 330px;min-width:0}select{flex:1 1 200px;min-width:0}input[type=checkbox]{width:18px;height:18px;accent-color:#14675e;vertical-align:-3px}
+.filters{margin:15px 0 24px;font-size:15px}.line{justify-content:space-between}
+#download,#more{background:#155a53;color:#fff}#count{font-weight:650}#list{margin:12px 0 22px;border-top:2px solid #1c524c}
+article{padding:18px 4px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(150px,23%);gap:14px;border-bottom:1px solid #c7d3ca;overflow-wrap:anywhere}
+h2{font:600 19px/1.45 system-ui;margin:0 0 5px}article p{margin:4px 0;font-size:15px}article small,footer{color:#4a615f;font-size:14px}article strong{color:#81451a;font-size:14px}
+footer{margin:30px 0 45px;border-top:1px solid #b7c6bc;padding-top:15px}
+@media(max-width:680px){article{grid-template-columns:auto minmax(0,1fr);gap:8px}article small{grid-column:2}.tools{gap:8px}.filters{gap:8px 14px}.hero{padding-top:22px}nav{padding-block:12px}nav b{width:100%}}
+</style>
+<header><nav><b>AWESOME LEGALTECH</b>
+<a href="https://github.com/liujunchao-nju/awesome-legaltech">查看原清单</a>
+<a href="https://github.com/liujunchao-nju">作者主页</a></nav></header>
+<main>
+<div class="hero"><h1><small>CHINA &amp; GLOBAL DIRECTORY</small>法律科技导航</h1>
+<p>搜工具、数据集或官方检索入口。勾选感兴趣的条目，跨主题整理一份自己的清单。</p></div>
+<div class="tools"><input type="search" id="q" placeholder="搜索名称或用途，例如 引注、合同、MCP" aria-label="关键词">
+<select id="topic" aria-label="主题"><option value="">全部主题</option></select>
+<button id="reset">重置筛选</button></div>
+<div class="filters">
+<label><input type="checkbox" id="cn"> 中文与中国法专区</label>
+<label><input type="checkbox" id="open"> 标注开源</label>
+<label><input type="checkbox" id="local"> 矩阵注明完全离线</label>
+<label><input type="checkbox" id="saved"> 仅看已选</label></div>
+<div class="line"><span id="count" role="status"></span><div class="tools">
+<button id="clear" disabled>清空已选</button><button id="download" disabled>导出 JSON</button></div></div>
+<section id="list" aria-label="检索结果"></section>
+<button id="more" hidden>继续查看</button>
+<footer>筛选和勾选仅在当前页面生效。能力标记来自原清单，未标注的条目需要另行核实。链接可用性、费用与许可请以各站说明为准。
+<a href="https://github.com/liujunchao-nju/awesome-legaltech/blob/main/DISCLAIMER.md">使用说明</a></footer>
+</main>
+<script>
+"use strict";
+const rows = CATALOGUE_JSON;
+const el = id => document.getElementById(id);
+const search = rows.map(r=>[r.name,r.description,r.url,...r.topics,...r.sections,...Object.values(r.capabilities)].join(" ").toLowerCase());
+const selected = new Set();
+let limit = 30;
+function add(parent,tag,text){
+  const item = document.createElement(tag);
+  if(text) item.textContent = text;
+  parent.append(item);
+  return item;
+}
+for (const name of new Set(rows.flatMap(row=>row.topics))) el("topic").add(new Option(name,name));
+function counts(){
+  el("download").disabled = el("clear").disabled = selected.size === 0;
+  el("download").textContent = "导出已选 " + selected.size + " 项 JSON";
+}
+function render(){
+  const terms=el("q").value.toLowerCase().trim().split(/\s+/);
+  const filtered=rows.filter((row,i)=>terms.every(t=>search[i].includes(t))
+    && (!el("topic").value || row.topics.includes(el("topic").value))
+    && (!el("cn").checked || row.chinese)
+    && (!el("open").checked || row.opened)
+    && (!el("local").checked || row.capabilities.offline==="是")
+    && (!el("saved").checked || selected.has(row)));
+  el("count").textContent = "找到 " + filtered.length + " / " + rows.length + " 项";
+  counts();
+  const box = el("list");
+  box.replaceChildren();
+  if(!filtered.length) add(box,"p","没有符合条件的条目。可换用英文关键词，或重置筛选。");
+  for(const row of filtered.slice(0,limit)){
+    const item=add(box,"article");
+    const check=add(item,"input");
+    check.type="checkbox";
+    check.setAttribute("aria-label","选择 " + row.name);
+    check.checked=selected.has(row);
+    check.onchange=()=>{
+      if(check.checked) selected.add(row);
+      else selected.delete(row);
+      if(el("saved").checked) render(); else counts();
+    };
+    const body=add(item,"div");
+    const a=add(add(body,"h2"),"a",row.name);
+    a.href=row.url;
+    a.rel="noopener noreferrer";
+    a.target="_blank";
+    add(body,"p",row.description || new URL(row.url).hostname);
+    const tags = row.opened ? ["开源标记"] : [];
+    const c = row.capabilities;
+    if(c.license) tags.push(c.license,"离线 "+c.offline,"MCP "+c.mcp,"Word "+c.word);
+    if(tags.length) add(body,"strong",tags.join(" · "));
+    add(item,"small",row.sections.length ? row.sections.join(" / ") : row.topics.join(" / "));
+  }
+  el("more").hidden = filtered.length <= limit;
+}
+function refresh(){limit=30;render();}
+for(const id of ["topic","cn","open","local","saved","q"]) el(id).oninput=refresh;
+el("reset").onclick=()=>{
+  el("q").value=el("topic").value="";
+  for(const id of ["cn","open","local","saved"]) el(id).checked=false;
+  refresh();
+};
+el("clear").onclick=()=>{selected.clear();refresh();};
+el("more").onclick=()=>{limit+=30;render();};
+el("download").onclick=()=>{
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify([...selected],null,2)],{type:"application/json"}));
+  a.download="legaltech.json";
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+render();
+</script></html>

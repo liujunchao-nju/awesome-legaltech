@@ -43,7 +43,7 @@ def audit() -> int:
         (t, u) for t, u in http_links if any(dom in u.lower() for dom in FORBIDDEN_DOMAINS)
     ]
 
-    zh_section = content.split("## Upstream Featured Open Source")[0]
+    zh_section = content.split("## Chinese LegalTech Ecosystem")[-1].split("## Upstream Featured Open Source")[0]
     zh_links = [u for _, u in LINK_RE.findall(zh_section) if u.startswith(("http://", "https://"))]
 
     print(f"README 总外部链接数: {len(http_links)}")
@@ -60,7 +60,15 @@ def audit() -> int:
         for t, u in forbidden_hits:
             print(f"  - [{t}]({u})")
 
-    return 1 if (broken_anchors or forbidden_hits) else 0
+    invalid = [u for _, u in links if not u.startswith(("https://", "http://", "#", "mailto:", "./"))
+               and (":" in u or not (ROOT / u).is_file())]
+    if invalid:
+        print("异常链接", invalid)
+    from build_index import build
+    stale = (ROOT / "docs/index.html").read_text(encoding="utf-8") != build()
+    if stale:
+        print("导航与 README 不一致，请运行 python tools/build_index.py --write")
+    return 1 if (broken_anchors or forbidden_hits or invalid or stale) else 0
 
 
 if __name__ == "__main__":
