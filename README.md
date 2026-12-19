@@ -939,7 +939,7 @@ Direct links to canonical government legal-data sources for jurisdictions where 
 - [Official Internet Portal of Legal Information](http://pravo.gov.ru/) - 🇷🇺 Official daily-updated repository of Russian Federation laws and federal decrees.
 - [Legislation of Ukraine](https://zakon.rada.gov.ua/laws/main/en/index) - 🇺🇦 Verkhovna Rada's official legal database with English interface.
 - [Adilet LIS](https://adilet.zan.kz/eng) - 🇰🇿 Kazakh Ministry of Justice Legal Information System (Kazakh/Russian/English).
-- [e-Sbírka](https://zakony.gov.cz/) - 🇨🇿 Official digital collection of Czech laws launched 2024 with historical versions and EUR-Lex/N-Lex integration.
+- [e-Sbírka via N-Lex](https://n-lex.europa.eu/n-lex/info/info-cz/index?lang=en) - Czech legislation and consolidated texts. The EU guide links to the national collection and regional databases.
 - [Slov-Lex](https://www.slov-lex.sk/web/en) - 🇸🇰 Slovak Ministry of Justice portal with binding consolidated electronic texts (Slovak/English).
 - [Nemzeti Jogszabálytár (NJT)](https://njt.hu/) - 🇭🇺 Hungary's free National Legislation Database run by Magyar Közlöny.
 - [Portal Legislativ](https://legislatie.just.ro/) - 🇷🇴 Romanian Ministry of Justice consolidated portal for Monitorul Oficial Part I.
@@ -1004,7 +1004,7 @@ Direct links to canonical government legal-data sources for jurisdictions where 
 #### Germany
 - [OpenJur](https://openjur.de) - Open-source database of German court decisions. Community-maintained.
 - [OpenLegalData](https://openlegaldata.io) - German court decisions and legislation. REST API available.
-- [Gesetze im Internet](https://www.gesetze-im-internet.de) - Official portal for German federal legislation. Free access.
+- [Gesetze im Internet via N-Lex](https://n-lex.europa.eu/n-lex/legis_de/juris_form?lang=en) - Search German federal legislation through the EU portal, with a link to the national database.
 
 #### France
 - [Legifrance](https://www.legifrance.gouv.fr) - Official French legal portal. All statutes, regulations, and major court decisions.

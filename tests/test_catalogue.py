@@ -15,6 +15,12 @@ class DirectoryTest(unittest.TestCase):
         self.assertEqual(catalogue("## A\n- [x](javascript:alert)\n- [y](https://user@site.org)\n"
                                    "## Deprecated / Archived\n- [x](https://site.org)"), [])
 
+    def test_chinese_punctuation_and_nested_description_link(self):
+        rows = catalogue("## Chinese LegalTech\n- [甲](https://site.org/)，查看[示例](https://demo.org/)。")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["url"], "https://site.org/")
+        self.assertEqual(rows[0]["description"], "查看示例。")
+
     def test_real_data(self):
         rows = catalogue((ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertGreater(len(rows), 500)
