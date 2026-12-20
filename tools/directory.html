@@ -21,6 +21,8 @@ article{padding:18px 4px;display:grid;grid-template-columns:auto minmax(0,1fr) m
 h2{font:600 19px/1.45 system-ui;margin:0 0 5px}article p{margin:4px 0;font-size:15px}article small,footer{color:#4a615f;font-size:14px}article strong{color:#81451a;font-size:14px}
 footer{margin:30px 0 45px;border-top:1px solid #b7c6bc;padding-top:15px}
 @media(max-width:680px){article{grid-template-columns:auto minmax(0,1fr);gap:8px}article small{grid-column:2}.tools{gap:8px}.filters{gap:8px 14px}.hero{padding-top:22px}nav{padding-block:12px}nav b{width:100%}}
+#explain{color:#325856;font-size:14px;margin-top:10px;overflow-wrap:anywhere}
+#queryTools{margin:8px 0 12px}
 </style>
 <header><nav><b>AWESOME LEGALTECH</b>
 <a href="https://github.com/liujunchao-nju/awesome-legaltech">查看原清单</a>
@@ -38,6 +40,11 @@ footer{margin:30px 0 45px;border-top:1px solid #b7c6bc;padding-top:15px}
 <label><input type="checkbox" id="saved"> 仅看已选</label></div>
 <div class="line"><span id="count" role="status"></span><div class="tools">
 <button id="clear" disabled>清空已选</button><button id="download" disabled>导出 JSON</button></div></div>
+<div id="explain" aria-live="polite"></div>
+<div id="queryTools" class="filters">
+  <label><input type="checkbox" id="any"> 多词命中任一项</label>
+  <label><input type="checkbox" id="aliases" checked> 扩展常用中英文说法</label>
+</div>
 <section id="list" aria-label="检索结果"></section>
 <button id="more" hidden>继续查看</button>
 <footer>筛选和勾选仅在当前页面生效。能力标记来自原清单，未标注的条目需要另行核实。链接可用性、费用与许可请以各站说明为准。
@@ -57,18 +64,62 @@ function add(parent,tag,text){
   return item;
 }
 for (const name of new Set(rows.flatMap(row=>row.topics))) el("topic").add(new Option(name,name));
+// Curated aliases are search hints only. They never assign capability labels.
+const groups = [
+  ["合同审查","合同审核","合同智能审查","审合同","contract review","contract analysis","合同审阅"],
+  ["法律检索","法律法规检索","法条检索","法规检索","查法条","legal research","法律法规数据库","人民法院案例库","裁判文书网"],
+  ["文书核验","法律文书核验","文书校验","文书装配","文书检查","legal writing","document assembly","legal-writing-samples"],
+  ["类案","类案检索","类案检索助手","找案例","案例检索","case law search","case retrieval","人民法院案例库","similar-case-review"],
+  ["引注","参考文献","脚注","citation","zotero"]
+];
+function queryGroups(value){
+  let raw=value.trim().toLowerCase().replace(/\s+/g," ");
+  if (!raw) return [];
+  if (el("aliases").checked) {
+    raw=raw.replace(/^法律科技\s*(?=合同|法律文书|类案)/,"");
+    const exact=groups.find(g=>g.includes(raw));
+    if(exact) return [{key:raw,terms:exact}];
+  }
+  return [...new Set(raw.split(/\s+/))].map(key=>({
+    key, terms: (el("aliases").checked && groups.find(g=>g.includes(key))) || [key]
+  }));
+}
+function fieldMatch(row){
+  return (!el("topic").value || row.topics.includes(el("topic").value))
+    && (!el("cn").checked || row.chinese)
+    && (!el("open").checked || row.opened)
+    && (!el("local").checked || row.capabilities.offline==="是")
+    && (!el("saved").checked || selected.has(row));
+}
 function counts(){
   el("download").disabled = el("clear").disabled = selected.size === 0;
   el("download").textContent = "导出已选 " + selected.size + " 项 JSON";
 }
 function render(){
-  const terms=el("q").value.toLowerCase().trim().split(/\s+/);
-  const filtered=rows.filter((row,i)=>terms.every(t=>search[i].includes(t))
-    && (!el("topic").value || row.topics.includes(el("topic").value))
-    && (!el("cn").checked || row.chinese)
-    && (!el("open").checked || row.opened)
-    && (!el("local").checked || row.capabilities.offline==="是")
-    && (!el("saved").checked || selected.has(row)));
+  const queries=queryGroups(el("q").value);
+  const countsByTerm=queries.map(()=>0);
+  const hitsByRow=new Map();
+  const filtered=rows.filter((row,i)=>{
+    if(!fieldMatch(row)) return false;
+    const hits=[];
+    queries.forEach(({key,terms},j)=>{
+      const hit=[key,...terms].find(t=>search[i].includes(t));
+      if(hit){countsByTerm[j]++;hits.push(hit);}
+    });
+    hitsByRow.set(row,hits);
+    return !queries.length || (el("any").checked ? hits.length>0 : hits.length===queries.length);
+  });
+  const info=el("explain");
+  info.replaceChildren();
+  if(queries.length){
+    info.textContent="当前筛选范围内 "+queries.map((q,i)=>q.key+" "+countsByTerm[i]+" 项").join(" · ");
+    if(queries.some(q=>q.terms.length>1)) info.append("。扩展词仅帮助找入口，实际功能请核对项目原文。");
+    if(!filtered.length && queries.length>1 && countsByTerm.some(Boolean) && !el("any").checked){
+      const button=add(info,"button","改为命中任一项");
+      button.id="broaden";
+      button.onclick=()=>{el("any").checked=true;refresh();};
+    }
+  }
   el("count").textContent = "找到 " + filtered.length + " / " + rows.length + " 项";
   counts();
   const box = el("list");
@@ -91,6 +142,7 @@ function render(){
     a.rel="noopener noreferrer";
     a.target="_blank";
     add(body,"p",row.description || new URL(row.url).hostname);
+    if (queries.length) add(body,"small","命中词 "+hitsByRow.get(row).join("、"));
     const tags = row.opened ? ["开源标记"] : [];
     const c = row.capabilities;
     if(c.license) tags.push(c.license,"离线 "+c.offline,"MCP "+c.mcp,"Word "+c.word);
@@ -100,9 +152,10 @@ function render(){
   el("more").hidden = filtered.length <= limit;
 }
 function refresh(){limit=30;render();}
-for(const id of ["topic","cn","open","local","saved","q"]) el(id).oninput=refresh;
+for(const id of ["topic","cn","open","local","saved","q","any","aliases"]) el(id).oninput=refresh;
 el("reset").onclick=()=>{
   el("q").value=el("topic").value="";
+  el("any").checked=false; el("aliases").checked=true;
   for(const id of ["cn","open","local","saved"]) el(id).checked=false;
   refresh();
 };

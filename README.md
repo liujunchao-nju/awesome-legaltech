@@ -6,7 +6,7 @@
 
 ---
 
-**[打开可搜索的中英文导航](https://liujunchao-nju.github.io/awesome-legaltech/)**。按主题、中文专区、开源标记或离线能力筛选，勾选后可导出 JSON 清单。下载 docs/index.html 可断网检索，访问外部资源仍需联网。缺少许可或能力标记时请核对项目原文。
+**[打开可搜索的中英文导航](https://liujunchao-nju.github.io/awesome-legaltech/)**。试搜“法律文书核验”或“合同审核”，查看条目实际命中的词。多词默认取交集，空结果可以主动切到任一词命中，也可以关闭扩展核对字面结果。按主题、中文专区、开源标记或离线能力筛选，勾选后可导出 JSON 清单。下载 docs/index.html 可断网检索，访问外部资源仍需联网。缺少许可或能力标记时请核对项目原文。
 
 ## Contents
 
