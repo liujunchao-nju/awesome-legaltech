@@ -98,22 +98,36 @@ function counts(){
 function render(){
   const queries=queryGroups(el("q").value);
   const countsByTerm=queries.map(()=>0);
-  const hitsByRow=new Map();
+  const hitsByRow=new Map(), scores=new Map();
   const filtered=rows.filter((row,i)=>{
     if(!fieldMatch(row)) return false;
     const hits=[];
+    const name=row.name.toLowerCase();
+    const description=(row.description+" "+(row.capabilities.purpose||"")).toLowerCase();
+    let score=0;
     queries.forEach(({key,terms},j)=>{
-      const hit=[key,...terms].find(t=>search[i].includes(t));
-      if(hit){countsByTerm[j]++;hits.push(hit);}
+      // An English category alone is not evidence of an expanded Chinese use case.
+      // Keep literal topic and URL searches available.
+      let best=0, hit="";
+      for(const term of new Set([key,...terms])){
+        const points=name.includes(term) ? 8 : description.includes(term) ? 4 :
+          (term===key && search[i].includes(term)) ? 1 : 0;
+        if(!points) continue;
+        const value=points+(term===key ? 1 : 0);
+        if(value>best){best=value;hit=term;}
+      }
+      if(hit){countsByTerm[j]++;hits.push(hit);score+=best;}
     });
+    scores.set(row,score);
     hitsByRow.set(row,hits);
     return !queries.length || (el("any").checked ? hits.length>0 : hits.length===queries.length);
   });
+  if(queries.length) filtered.sort((a,b)=>scores.get(b)-scores.get(a));
   const info=el("explain");
   info.replaceChildren();
   if(queries.length){
     info.textContent="当前筛选范围内 "+queries.map((q,i)=>q.key+" "+countsByTerm[i]+" 项").join(" · ");
-    if(queries.some(q=>q.terms.length>1)) info.append("。扩展词仅帮助找入口，实际功能请核对项目原文。");
+    if(queries.some(q=>q.terms.length>1)) info.append("。扩展词只查名称、简介和矩阵用途，名称命中优先。功能请核对原文。");
     if(!filtered.length && queries.length>1 && countsByTerm.some(Boolean) && !el("any").checked){
       const button=add(info,"button","改为命中任一项");
       button.id="broaden";
